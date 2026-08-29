@@ -1,0 +1,503 @@
+{% extends "base.html" %}
+
+{% block title %}VERIFAI // Biometric HUD & Fraud Defense Matrix{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Top HUD Telemetry Grid with Entrance & Floating Animations -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-rise-1">
+        <!-- Stat 1: Total Screenings -->
+        <div class="hud-panel tilt-card rounded-2xl p-4.5 flex items-center justify-between border-sky-500/30">
+            <div>
+                <p class="text-[11px] font-tech font-semibold tracking-wider text-sky-400/80 uppercase">TOTAL TELEMETRY SCANS</p>
+                <h3 id="stat-total" class="font-hud text-2xl font-black text-white mt-1">0</h3>
+                <span class="text-[9px] font-mono text-slate-500">REALTIME AUDIT LOG</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl icon-capsule icon-halo bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 icon-floating-a">
+                <i data-lucide="cpu" class="w-6 h-6 stroke-[2.2]"></i>
+            </div>
+        </div>
+
+        <!-- Stat 2: Cleared / Low Risk -->
+        <div class="hud-panel hud-panel-emerald tilt-card rounded-2xl p-4.5 flex items-center justify-between border-emerald-500/30">
+            <div>
+                <p class="text-[11px] font-tech font-semibold tracking-wider text-emerald-400/80 uppercase">VERIFIED / CLEARED</p>
+                <h3 id="stat-low" class="font-hud text-2xl font-black text-emerald-400 mt-1">0</h3>
+                <span class="text-[9px] font-mono text-emerald-500/70">RISK SCORE &le; 25.0</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl icon-capsule icon-halo bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 icon-floating-b">
+                <i data-lucide="shield-check" class="w-6 h-6 stroke-[2.2]"></i>
+            </div>
+        </div>
+
+        <!-- Stat 3: Review / Medium -->
+        <div class="hud-panel hud-panel-amber tilt-card rounded-2xl p-4.5 flex items-center justify-between border-amber-500/30">
+            <div>
+                <p class="text-[11px] font-tech font-semibold tracking-wider text-amber-400/80 uppercase">FLAGGED FOR INSPECTION</p>
+                <h3 id="stat-medium" class="font-hud text-2xl font-black text-amber-400 mt-1">0</h3>
+                <span class="text-[9px] font-mono text-amber-500/70">25.0 &lt; RISK &le; 55.0</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl icon-capsule icon-halo bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 icon-floating-a">
+                <i data-lucide="alert-triangle" class="w-6 h-6 stroke-[2.2]"></i>
+            </div>
+        </div>
+
+        <!-- Stat 4: Tampered / High Risk -->
+        <div class="hud-panel hud-panel-rose tilt-card rounded-2xl p-4.5 flex items-center justify-between border-rose-500/30">
+            <div>
+                <p class="text-[11px] font-tech font-semibold tracking-wider text-rose-400/80 uppercase">FRAUD DETECTED / BLOCKED</p>
+                <h3 id="stat-high" class="font-hud text-2xl font-black text-rose-400 mt-1">0</h3>
+                <span class="text-[9px] font-mono text-rose-500/70">CRITICAL THREAT &gt; 55.0</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl icon-capsule icon-halo bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 icon-floating-b">
+                <i data-lucide="shield-x" class="w-6 h-6 stroke-[2.2]"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Quick Cyber Sandbox (1-Click Evaluation Presets) -->
+    <div class="hud-panel rounded-2xl p-5 border-sky-500/30 relative overflow-hidden animate-rise-2">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-xl icon-capsule-sm bg-sky-500/20 text-sky-400 flex items-center justify-center icon-floating-a">
+                    <i data-lucide="crosshair" class="w-4 h-4 stroke-[2.2]"></i>
+                </div>
+                <div>
+                    <h2 class="font-hud text-sm font-bold text-white tracking-wider uppercase">CYBER PRESET SANDBOX // 1-CLICK TEST SUITE</h2>
+                    <p class="text-xs text-slate-400 font-tech">Inject pre-synthesized telemetry attack vectors directly into the neural pipeline</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span class="text-[10px] font-mono-code text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded border border-cyan-500/40">READY FOR INJECTION</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="loadSample('clean_aadhaar')" class="demo-btn text-left p-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 transition-all group hud-bracket hud-bracket-emerald">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-tech font-bold text-white group-hover:text-emerald-400 transition-colors uppercase">01. CLEAN AADHAAR</span>
+                    <span class="text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold">CLEARED</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">Valid Verhoeff UIDAI card + matching biometric selfie portrait.</p>
+            </button>
+
+            <button type="button" onclick="loadSample('tampered_pan')" class="demo-btn text-left p-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-rose-500/30 hover:border-rose-400 transition-all group hud-bracket hud-bracket-rose">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-tech font-bold text-white group-hover:text-rose-400 transition-colors uppercase">02. SPLICED PAN FORGERY</span>
+                    <span class="text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold">TAMPERED</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">Digitally spliced PAN number with localized JPEG compression hotspots.</p>
+            </button>
+
+            <button type="button" onclick="loadSample('face_mismatch')" class="demo-btn text-left p-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-rose-500/30 hover:border-rose-400 transition-all group hud-bracket hud-bracket-rose">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-tech font-bold text-white group-hover:text-rose-400 transition-colors uppercase">03. IMPERSONATION ATTACK</span>
+                    <span class="text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold">MISMATCH</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">Genuine passport presented with biometric face mismatch.</p>
+            </button>
+
+            <button type="button" onclick="loadSample('poor_quality')" class="demo-btn text-left p-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-amber-500/30 hover:border-amber-400 transition-all group hud-bracket">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-tech font-bold text-white group-hover:text-amber-400 transition-colors uppercase">04. DEGRADED SENSOR</span>
+                    <span class="text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold">REVIEW</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">Heavily blurred/darkened capture triggering risk watchdog safeguards.</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Dual Target Acquisition Bays -->
+    <form id="verify-form" class="space-y-6" onsubmit="handleVerifySubmit(event)">
+        <input type="hidden" id="selected-sample-id" name="sample_id" value="">
+        <input type="hidden" id="selfie-base64" name="selfie_base64" value="">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- BAY 01: Document Extraction Matrix -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 flex flex-col justify-between border-cyan-500/30 relative overflow-hidden group hover:border-cyan-500/60 transition-all">
+                <div class="laser-scan-line hidden" id="doc-laser-scanner"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                                <i data-lucide="file-badge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-hud text-sm font-bold text-white tracking-wider uppercase">BAY 01 // IDENTITY DOCUMENT MATRIX</h3>
+                                <p class="text-xs text-slate-400 font-tech">Aadhaar, PAN, Passport, Driving License (OCR & Forensics)</p>
+                            </div>
+                        </div>
+                        <span id="doc-badge" class="hidden text-[10px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">MATRIX_LOADED</span>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="doc-dropzone" onclick="document.getElementById('doc-file-input').click()" 
+                         class="border-2 border-dashed border-cyan-500/30 hover:border-cyan-400 rounded-xl p-6 text-center cursor-pointer transition-all bg-black/40 relative min-h-[230px] flex flex-col items-center justify-center group-hover:bg-slate-900/30">
+                        <input type="file" id="doc-file-input" name="document_file" accept="image/*" class="hidden" onchange="handleDocFileChange(this)">
+                        
+                        <div id="doc-placeholder" class="flex flex-col items-center target-crosshair p-6 rounded-xl">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-3 group-hover:scale-110 group-hover:border-cyan-400 transition-all">
+                                <i data-lucide="scan-line" class="w-7 h-7"></i>
+                            </div>
+                            <p class="text-xs font-tech font-bold text-slate-200 tracking-wider uppercase">CLICK OR DRAG DOCUMENT TO ACQUIRE TARGET</p>
+                            <p class="text-[10px] font-mono text-slate-500 mt-1">Supports PNG, JPG, JPEG, WebP (Max 16MB)</p>
+                        </div>
+
+                        <div id="doc-preview-container" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <img id="doc-preview-img" src="" alt="Document Preview" class="max-h-48 rounded-lg object-contain border border-cyan-500/30 shadow-lg shadow-cyan-950/40">
+                            <p id="doc-file-name" class="text-[11px] text-cyan-400 mt-2 font-mono-code truncate max-w-xs"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between text-xs font-mono text-slate-500">
+                    <span>RAPID_OCR &bull; ELA_2.0</span>
+                    <button type="button" onclick="clearDocFile()" id="doc-clear-btn" class="hidden text-rose-400 hover:text-rose-300 font-tech uppercase tracking-wider font-semibold">Purge Target</button>
+                </div>
+            </div>
+
+            <!-- BAY 02: Facial Biometric Target -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 flex flex-col justify-between border-cyan-500/30 relative overflow-hidden group hover:border-cyan-500/60 transition-all">
+                <div class="laser-scan-line laser-scan-line-emerald hidden" id="selfie-laser-scanner"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center">
+                                <i data-lucide="scan-face" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-hud text-sm font-bold text-white tracking-wider uppercase">BAY 02 // FACIAL BIOMETRIC TARGET</h3>
+                                <p class="text-xs text-slate-400 font-tech">YuNet Neural Detection &bull; SFace 128-D Embedding</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openWebcamModal()" class="text-xs font-tech font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 flex items-center space-x-1.5 transition-all hover:scale-105">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                            <span>LIVE WEBCAM HUD</span>
+                        </button>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="selfie-dropzone" onclick="document.getElementById('selfie-file-input').click()" 
+                         class="border-2 border-dashed border-cyan-500/30 hover:border-cyan-400 rounded-xl p-6 text-center cursor-pointer transition-all bg-black/40 relative min-h-[230px] flex flex-col items-center justify-center group-hover:bg-slate-900/30">
+                        <input type="file" id="selfie-file-input" name="selfie_file" accept="image/*" class="hidden" onchange="handleSelfieFileChange(this)">
+                        
+                        <div id="selfie-placeholder" class="flex flex-col items-center target-crosshair p-6 rounded-xl">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-3 group-hover:scale-110 group-hover:border-purple-400 transition-all">
+                                <i data-lucide="user-check" class="w-7 h-7"></i>
+                            </div>
+                            <p class="text-xs font-tech font-bold text-slate-200 tracking-wider uppercase">CLICK OR DRAG LIVE APPLICANT SELFIE</p>
+                            <p class="text-[10px] font-mono text-slate-500 mt-1">Or engage live camera acquisition</p>
+                        </div>
+
+                        <div id="selfie-preview-container" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <img id="selfie-preview-img" src="" alt="Selfie Preview" class="max-h-48 rounded-lg object-contain border border-purple-500/30 shadow-lg shadow-purple-950/40">
+                            <p id="selfie-file-name" class="text-[11px] text-purple-400 mt-2 font-mono-code truncate max-w-xs"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between text-xs font-mono text-slate-500">
+                    <span>128-D VECTOR COSINE MATCH</span>
+                    <button type="button" onclick="clearSelfieFile()" id="selfie-clear-btn" class="hidden text-rose-400 hover:text-rose-300 font-tech uppercase tracking-wider font-semibold">Purge Target</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Trigger Button -->
+        <div class="flex items-center justify-center pt-2">
+            <button type="submit" id="verify-btn" 
+                    class="relative group px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-hud text-sm font-black tracking-widest uppercase shadow-2xl shadow-cyan-500/30 flex items-center space-x-3 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none hud-bracket">
+                <i data-lucide="shield-check" class="w-5 h-5 stroke-[2.5]"></i>
+                <span>INITIALIZE NEURAL VERIFICATION SCAN</span>
+            </button>
+        </div>
+    </form>
+    <!-- Holographic Scanning Console -->
+    <div id="progress-section" class="hidden hud-panel hud-bracket rounded-2xl p-6 shadow-2xl space-y-4 border-cyan-500/50">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="relative w-6 h-6">
+                    <div class="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+                    <div class="absolute inset-0 w-6 h-6 border-2 border-emerald-400 border-b-transparent rounded-full animate-spin" style="animation-direction: reverse;"></div>
+                </div>
+                <div>
+                    <h4 id="progress-status-text" class="font-hud text-xs font-bold text-cyan-400 uppercase tracking-widest">EXECUTING NEURAL SCAN PIPELINE...</h4>
+                    <p class="text-[10px] font-mono-code text-slate-500">SIH26188 // MULTI-LAYER AI AUDIT IN PROGRESS</p>
+                </div>
+            </div>
+            <span id="progress-percent" class="font-mono-code text-lg font-black text-cyan-400">45%</span>
+        </div>
+
+        <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-cyan-500/30 p-0.5">
+            <div id="progress-bar-fill" class="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 h-full rounded-full transition-all duration-300 shadow-lg shadow-cyan-500/50" style="width: 30%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs font-tech font-bold uppercase tracking-wider">
+            <div id="step-ocr" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-400">
+                <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                <span>1. RAPID_OCR</span>
+            </div>
+            <div id="step-tamper" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-400">
+                <i data-lucide="search" class="w-4 h-4 text-rose-400"></i>
+                <span>2. ELA_FORENSICS</span>
+            </div>
+            <div id="step-face" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-400">
+                <i data-lucide="scan-face" class="w-4 h-4 text-purple-400"></i>
+                <span>3. YUNET_SFACE</span>
+            </div>
+            <div id="step-risk" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center space-x-2 text-slate-400">
+                <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+                <span>4. XAI_RISK_ENGINE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holographic Results Center -->
+    <div id="results-dashboard" class="hidden space-y-6">
+        <!-- Master Holographic Risk Banner -->
+        <div id="risk-banner" class="hud-panel hud-bracket rounded-3xl p-6 sm:p-8 shadow-2xl transition-all relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center space-x-5">
+                    <div id="risk-icon-box" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-inner border">
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h2 id="risk-verdict-title" class="font-hud text-2xl sm:text-3xl font-black tracking-wider uppercase">VERIFIED / CLEARED</h2>
+                            <span id="risk-level-badge" class="font-mono-code px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest">LOW RISK</span>
+                        </div>
+                        <p id="risk-screening-id" class="text-xs text-slate-400 mt-1 font-mono-code">AUDIT ID: SCR-2026-XXXX // IMMUTABLE RECORD</p>
+                    </div>
+                </div>
+
+                <!-- Circular Gauge -->
+                <div class="flex items-center space-x-4 bg-slate-950/90 px-6 py-4 rounded-2xl border border-cyan-500/30 shadow-inner">
+                    <div class="text-right">
+                        <p class="text-[10px] font-tech font-bold uppercase tracking-widest text-slate-400">COMPOSITE FRAUD RISK</p>
+                        <div class="flex items-baseline justify-end space-x-1">
+                            <span id="risk-score-value" class="font-hud text-3xl sm:text-4xl font-black text-white">12.5</span>
+                            <span class="text-xs font-mono text-slate-500">/ 100</span>
+                        </div>
+                    </div>
+                    <!-- SVG Speedometer Gauge -->
+                    <div class="relative w-16 h-16 flex items-center justify-center">
+                        <svg class="w-16 h-16 transform -rotate-90">
+                            <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,0.08)" stroke-width="5" fill="transparent"/>
+                            <circle id="risk-svg-meter" cx="32" cy="32" r="26" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" fill="transparent"
+                                    stroke-dasharray="163.36" stroke-dashoffset="140" class="transition-all duration-1000"/>
+                        </svg>
+                        <span id="risk-gauge-pct" class="absolute font-mono-code font-bold text-xs text-white">12%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XAI Reason Breakdown -->
+            <div class="mt-6 pt-5 border-t border-slate-800/80">
+                <h4 class="text-xs font-tech font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center space-x-2">
+                    <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
+                    <span>EXPLAINABLE AI (XAI) FORENSIC TELEMETRY AUDIT</span>
+                </h4>
+                <ul id="risk-reasons-list" class="space-y-2 text-xs font-mono-code text-slate-300">
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4 Sub-Module Detail Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 1. Biometric Face Verification -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 space-y-4 border-purple-500/30">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                        <i data-lucide="scan-face" class="w-5 h-5 text-purple-400"></i>
+                        <h3 class="font-hud text-xs font-bold text-white uppercase tracking-wider">01. BIOMETRIC FACE TELEMETRY (YUNET + SFACE)</h3>
+                    </div>
+                    <span id="face-match-badge" class="font-mono-code px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">MATCH_CONFIRMED</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 bg-slate-950/80 p-4 rounded-xl border border-purple-500/20">
+                    <div class="text-center">
+                        <p class="text-[10px] font-tech uppercase text-slate-400 mb-2">DOC PORTRAIT TARGET</p>
+                        <div class="w-28 h-32 mx-auto rounded-xl overflow-hidden bg-black border border-purple-500/30 flex items-center justify-center relative group">
+                            <img id="face-doc-crop" src="" alt="Doc Face" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 border border-purple-400/40 pointer-events-none"></div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] font-tech uppercase text-slate-400 mb-2">SELFIE LIVE TARGET</p>
+                        <div class="w-28 h-32 mx-auto rounded-xl overflow-hidden bg-black border border-purple-500/30 flex items-center justify-center relative group">
+                            <img id="face-selfie-crop" src="" alt="Selfie Face" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 border border-purple-400/40 pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-purple-500/20">
+                        <p class="text-[10px] font-tech uppercase text-slate-400">SIMILARITY MATCH METRIC</p>
+                        <p id="face-similarity-text" class="font-hud text-lg font-bold text-purple-400 mt-0.5">85.4%</p>
+                    </div>
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-purple-500/20">
+                        <p class="text-[10px] font-tech uppercase text-slate-400">L2 EUCLIDEAN DISTANCE</p>
+                        <p id="face-l2-text" class="font-hud text-lg font-bold text-slate-200 mt-0.5">0.342</p>
+                    </div>
+                </div>
+                <p id="face-status-msg" class="text-xs font-mono-code text-slate-400 italic"></p>
+            </div>
+
+            <!-- 2. Tampering Forensics & ELA Card -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 space-y-4 border-rose-500/30">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-rose-400"></i>
+                        <h3 class="font-hud text-xs font-bold text-white uppercase tracking-wider">02. TAMPERING FORENSICS (ELA & NOISE)</h3>
+                    </div>
+                    <span id="tamper-badge" class="font-mono-code px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">CLEAN_MATRIX</span>
+                </div>
+
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-rose-500/20 text-center">
+                    <p class="text-[10px] font-tech uppercase text-slate-400 mb-2">ERROR LEVEL ANALYSIS (ELA) & GRADIENT HEATMAP</p>
+                    <div class="max-h-44 rounded-xl overflow-hidden bg-black border border-rose-500/30 flex items-center justify-center mx-auto">
+                        <img id="tamper-heatmap-img" src="" alt="Forensic Heatmap" class="max-h-44 object-contain">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                    <div class="bg-slate-950/60 p-2.5 rounded-xl border border-rose-500/20 text-center">
+                        <p class="text-[9px] font-tech uppercase text-slate-400">TAMPER SCORE</p>
+                        <p id="tamper-score-text" class="font-hud text-base font-bold text-white mt-0.5">14.2</p>
+                    </div>
+                    <div class="bg-slate-950/60 p-2.5 rounded-xl border border-rose-500/20 text-center">
+                        <p class="text-[9px] font-tech uppercase text-slate-400">ELA ANOMALY %</p>
+                        <p id="tamper-ela-text" class="font-hud text-base font-bold text-slate-200 mt-0.5">0.4%</p>
+                    </div>
+                    <div class="bg-slate-950/60 p-2.5 rounded-xl border border-rose-500/20 text-center">
+                        <p class="text-[9px] font-tech uppercase text-slate-400">NOISE RATIO</p>
+                        <p id="tamper-noise-text" class="font-hud text-base font-bold text-slate-200 mt-0.5">8.1</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. RapidOCR Extracted Fields -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 space-y-4 border-cyan-500/30">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                        <i data-lucide="file-text" class="w-5 h-5 text-cyan-400"></i>
+                        <h3 class="font-hud text-xs font-bold text-white uppercase tracking-wider">03. RAPID_OCR NEURAL ENTITY MATRIX</h3>
+                    </div>
+                    <span id="ocr-conf-badge" class="font-mono-code px-2.5 py-1 rounded text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/40">92.5% CONF</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse font-mono-code">
+                        <tbody class="divide-y divide-slate-800/80">
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400 w-1/3">DOC CLASSIFIER</td>
+                                <td id="ocr-doc-type" class="py-2.5 font-bold text-cyan-400">Aadhaar Card</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400">APPLICANT NAME</td>
+                                <td id="ocr-name" class="py-2.5 font-bold text-white">ARUN KUMAR VERMA</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400">DOC IDENTIFIER</td>
+                                <td id="ocr-number" class="py-2.5 font-bold text-emerald-400">5489 2174 9633</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400">DATE OF BIRTH</td>
+                                <td id="ocr-dob" class="py-2.5 text-slate-200">14/11/1992</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400">EXPIRY / STATUS</td>
+                                <td id="ocr-expiry" class="py-2.5 text-slate-200">Lifetime / Not Applicable</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-500/5">
+                                <td class="py-2.5 font-tech font-bold uppercase text-slate-400">GENDER VECTOR</td>
+                                <td id="ocr-gender" class="py-2.5 text-slate-200">Male</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. Format & Sanity Compliance -->
+            <div class="hud-panel hud-bracket rounded-2xl p-6 space-y-4 border-emerald-500/30">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                        <i data-lucide="check-square" class="w-5 h-5 text-emerald-400"></i>
+                        <h3 class="font-hud text-xs font-bold text-white uppercase tracking-wider">04. COMPLIANCE & CHECKSUM PROTOCOL</h3>
+                    </div>
+                    <span id="val-status-badge" class="font-mono-code px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">CHECKSUM_PASS</span>
+                </div>
+
+                <div class="space-y-2.5 text-xs font-mono-code">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-emerald-500/20">
+                        <span class="text-slate-300">VERHOEFF / SYNTAX CHECKSUM</span>
+                        <span id="val-doc-num-status" class="font-bold text-emerald-400">VERIFIED</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-emerald-500/20">
+                        <span class="text-slate-300">AGE ELIGIBILITY PROTOCOL (&ge;18)</span>
+                        <span id="val-age-status" class="font-bold text-emerald-400">VALID (33 YRS)</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-emerald-500/20">
+                        <span class="text-slate-300">DOCUMENT EXPIRY WATCHDOG</span>
+                        <span id="val-expiry-status" class="font-bold text-emerald-400">ACTIVE</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 border border-emerald-500/20">
+                        <span class="text-slate-300">ENTITY / HOLDER PARSING</span>
+                        <span id="val-name-status" class="font-bold text-emerald-400">AUTHENTIC</span>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end space-x-3 font-tech uppercase font-bold text-xs tracking-wider">
+                    <button type="button" onclick="downloadJsonReport()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-cyan-500/40 flex items-center space-x-1.5 transition-all hover:scale-105">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>EXPORT AUDIT JSON</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 flex items-center space-x-1.5 transition-all hover:scale-105">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>PRINT CERTIFICATE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- High-Tech Live Webcam HUD Modal -->
+<div id="webcam-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="hud-panel hud-bracket rounded-3xl max-w-lg w-full p-6 space-y-4 border-cyan-500/60 shadow-2xl shadow-cyan-950/50">
+        <div class="flex items-center justify-between">
+            <h3 class="font-hud text-sm font-bold text-cyan-400 uppercase tracking-widest flex items-center space-x-2">
+                <i data-lucide="camera" class="w-5 h-5 text-cyan-400"></i>
+                <span>BIOMETRIC TARGET ACQUISITION HUD</span>
+            </h3>
+            <button type="button" onclick="closeWebcamModal()" class="text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-black aspect-video flex items-center justify-center border border-cyan-500/40">
+            <video id="webcam-video" autoplay playsinline class="w-full h-full object-cover"></video>
+            <canvas id="webcam-canvas" class="hidden"></canvas>
+            <canvas id="webcam-live-overlay" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+            
+            <div id="webcam-status-badge" class="absolute top-3 left-3 z-20 text-[10px] font-mono-code text-cyan-400 bg-black/80 px-2.5 py-1 rounded-lg border border-cyan-500/40 flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span id="webcam-fps-text">TRACKING BIOMETRICS &bull; 30 FPS</span>
+            </div>
+            
+            <div id="webcam-lock-badge" class="hidden absolute bottom-3 right-3 z-20 text-[10px] font-mono-code text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/40 flex items-center space-x-1.5">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span id="webcam-conf-text">FACE LOCKED: 98.5%</span>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+            <button type="button" onclick="closeWebcamModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 font-tech font-bold uppercase tracking-wider text-xs border border-slate-700">ABORT</button>
+            <button type="button" onclick="captureWebcamSnapshot()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-400 hover:from-cyan-400 hover:to-teal-300 text-slate-950 font-hud text-xs font-black uppercase tracking-wider flex items-center space-x-2 shadow-lg shadow-cyan-500/30">
+                <i data-lucide="aperture" class="w-4 h-4"></i>
+                <span>LOCK TARGET & SNAPSHOT</span>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

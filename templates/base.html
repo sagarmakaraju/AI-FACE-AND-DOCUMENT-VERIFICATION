@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VERIFAI // AI Biometric HUD & Fraud Defense System | SIH26188{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            cyan: '#00f0ff',
+                            emerald: '#00ff9d',
+                            amber: '#ffb700',
+                            rose: '#ff0055',
+                            purple: '#9d00ff',
+                            dark: '#050811',
+                            card: '#0a101f',
+                            border: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- High-Tech HUD Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-black relative overflow-x-hidden">
+    <!-- Interactive Photon & Cursor Lighting Canvas -->
+    <canvas id="cursor-lighting-canvas"></canvas>
+
+    <!-- Ambient Floating Background Light Orbs -->
+    <div class="floating-bg-orb floating-bg-orb-1"></div>
+    <div class="floating-bg-orb floating-bg-orb-2"></div>
+    <div class="floating-bg-orb floating-bg-orb-3"></div>
+
+    <!-- Top Telemetry Micro-Bar -->
+    <div class="bg-black/90 border-b border-cyan-500/20 text-[10px] font-mono-code text-slate-400 px-4 py-1 flex items-center justify-between overflow-x-auto whitespace-nowrap relative z-10">
+        <div class="flex items-center space-x-4">
+            <span class="flex items-center space-x-1.5 text-cyan-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>SYS_CORE: ONLINE</span>
+            </span>
+            <span class="text-slate-600">|</span>
+            <span class="text-emerald-400">RAPID_OCR_ONNX: READY</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-purple-400">YUNET_SFACE_128D: ACTIVE</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-amber-400">ELA_FORENSICS_2.0: ENGAGED</span>
+        </div>
+        <div class="flex items-center space-x-3 text-slate-500">
+            <span>PROTOCOL: VERHOEFF-PAN-XAI</span>
+            <span class="text-cyan-500/80">LATENCY: ~18ms</span>
+            <span class="text-slate-300 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-500/30">SIH26188</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/80 border-b border-cyan-500/20 shadow-lg shadow-cyan-950/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-4">
+                <a href="{{ url_for('index') }}" class="flex items-center space-x-3 group">
+                    <div class="relative w-10 h-10 rounded-2xl icon-capsule icon-halo bg-gradient-to-tr from-sky-400 via-teal-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="scan-face" class="w-5 h-5 text-slate-950 stroke-[2.3]"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="font-hud text-lg font-black tracking-widest bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+                                VERIF<span class="text-white">AI</span>
+                            </span>
+                            <span class="text-[9px] font-mono-code px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">v3.0 HUD</span>
+                        </div>
+                        <p class="text-[9px] font-mono text-slate-400 tracking-wider">AI BIOMETRIC & DOCUMENT FRAUD DEFENSE</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="flex items-center space-x-2 sm:space-x-3 font-tech text-sm tracking-wider uppercase font-semibold">
+                <a href="{{ url_for('index') }}" class="flex items-center space-x-2 px-4 py-2 rounded-2xl transition-all {% if request.path == '/' %}bg-sky-500/10 text-sky-400 border border-sky-500/40 shadow-sm shadow-sky-500/20{% else %}text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent{% endif %}">
+                    <div class="w-6 h-6 rounded-xl icon-capsule-sm bg-sky-500/10 flex items-center justify-center">
+                        <i data-lucide="radar" class="w-3.5 h-3.5 text-sky-400 stroke-[2.2]"></i>
+                    </div>
+                    <span>Live Biometric HUD</span>
+                </a>
+                <a href="{{ url_for('history') }}" class="flex items-center space-x-2 px-4 py-2 rounded-2xl transition-all {% if request.path == '/history' %}bg-emerald-500/10 text-emerald-400 border border-emerald-500/40 shadow-sm shadow-emerald-500/20{% else %}text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent{% endif %}">
+                    <div class="w-6 h-6 rounded-xl icon-capsule-sm bg-emerald-500/10 flex items-center justify-center">
+                        <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-400 stroke-[2.2]"></i>
+                    </div>
+                    <span>Intelligence Logs</span>
+                </a>
+                <button type="button" onclick="cycleFontTheme()" id="font-switcher-btn" class="flex items-center space-x-2 px-3.5 py-2 rounded-2xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border border-purple-500/30 transition-all hover:scale-105" title="Cycle Typography Theme (Nunito / Space Grotesk / Outfit / JetBrains / Syne)">
+                    <div class="w-6 h-6 rounded-xl icon-capsule-sm bg-purple-500/15 flex items-center justify-center">
+                        <i data-lucide="type" class="w-3.5 h-3.5 text-purple-400 stroke-[2.2]"></i>
+                    </div>
+                    <span id="font-theme-label" class="text-xs">Font: Nunito</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- High-Tech Footer -->
+    <footer class="border-t border-sky-500/20 bg-slate-950/90 py-5 text-center text-xs text-slate-500 font-mono">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SIH26188 // MULTI-MODAL IDENTITY DEFENSE PLATFORM</span>
+            </div>
+            <p class="text-slate-400">YuNet + SFace Biometrics &bull; RapidOCR ONNX &bull; ELA Compression Forensics &bull; XAI Engine</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING UI 1: Dynamic Island Top HUD Pill -->
+    <div id="floating-hud-island" class="floating-hud-island hidden md:flex items-center space-x-3 px-4 py-1.5 cursor-pointer select-none">
+        <span class="flex items-center space-x-1.5">
+            <span id="island-pulse" class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            <span id="island-status" class="text-[11px] font-mono-code font-semibold text-sky-400 tracking-wider">AI SYSTEM: IDLE</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <span id="island-telemetry" class="text-[10px] font-mono text-slate-400">RAPID_OCR • YUNET • ELA_READY</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/30">99.4% Biometric Acc</span>
+    </div>
+
+    <!-- FLOATING UI 2: Floating Bottom Action Dock -->
+    <div class="floating-ui-dock">
+        <button id="dock-btn-verify" class="dock-btn icon-capsule-lg icon-halo" title="Run Biometric Verification (Space/Enter)">
+            <div class="w-7 h-7 rounded-xl bg-sky-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="zap" class="w-4 h-4 text-sky-400 stroke-[2.2]"></i>
+            </div>
+            <span>Scan</span>
+        </button>
+        <button id="dock-btn-camera" class="dock-btn icon-capsule-lg icon-halo" title="Toggle Live Webcam">
+            <div class="w-7 h-7 rounded-xl bg-emerald-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="camera" class="w-4 h-4 text-emerald-400 stroke-[2.2]"></i>
+            </div>
+            <span>Webcam</span>
+        </button>
+        <button id="dock-btn-lens" class="dock-btn icon-capsule-lg icon-halo" title="Toggle Forensic Magnifier Lens">
+            <div class="w-7 h-7 rounded-xl bg-amber-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="search" class="w-4 h-4 text-amber-400 stroke-[2.2]"></i>
+            </div>
+            <span>Lens 3X</span>
+        </button>
+        <button id="dock-btn-font" onclick="cycleFontTheme()" class="dock-btn icon-capsule-lg icon-halo" title="Cycle Typography Theme">
+            <div class="w-7 h-7 rounded-xl bg-purple-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="type" class="w-4 h-4 text-purple-400 stroke-[2.2]"></i>
+            </div>
+            <span>Fonts</span>
+        </button>
+        <button id="dock-btn-presets" class="dock-btn icon-capsule-lg icon-halo" title="Select Preset Test Case">
+            <div class="w-7 h-7 rounded-xl bg-purple-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400 stroke-[2.2]"></i>
+            </div>
+            <span>Presets</span>
+        </button>
+        <button id="dock-btn-sound" class="dock-btn icon-capsule-lg icon-halo sound-active" title="Toggle Sound Effects">
+            <div class="w-7 h-7 rounded-xl bg-pink-500/15 flex items-center justify-center mb-1">
+                <i data-lucide="volume-2" class="w-4 h-4 text-pink-400 stroke-[2.2]"></i>
+            </div>
+            <span>Audio ON</span>
+        </button>
+        <button id="dock-btn-cmd" class="dock-btn icon-capsule-lg icon-halo" title="Command Palette (Ctrl+K)">
+            <div class="w-7 h-7 rounded-xl bg-slate-800/80 flex items-center justify-center mb-1">
+                <i data-lucide="command" class="w-4 h-4 text-slate-300 stroke-[2.2]"></i>
+            </div>
+            <span>Cmd+K</span>
+        </button>
+        <button id="dock-btn-top" class="dock-btn icon-capsule-lg icon-halo" title="Scroll to Top">
+            <div class="w-7 h-7 rounded-xl bg-slate-800/80 flex items-center justify-center mb-1">
+                <i data-lucide="arrow-up" class="w-4 h-4 text-slate-400 stroke-[2.2]"></i>
+            </div>
+            <span>Top</span>
+        </button>
+    </div>
+
+    <!-- AMBIENT FLOATING ICONS (Viewport Margins) -->
+    <!-- Left Flank Floating Badges -->
+    <div onclick="document.getElementById('verify-btn')?.scrollIntoView({behavior: 'smooth', block: 'center'}); if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-left icon-floating-a badge-cyan" style="left: 20px; top: 220px;" title="AI Defense Shield">
+        <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">AI Core: Active</div>
+    </div>
+
+    <div onclick="document.getElementById('doc-file-input')?.click(); if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-left icon-floating-b badge-amber" style="left: 20px; top: 290px;" title="Rapid OCR Engine">
+        <i data-lucide="file-text" class="w-5 h-5 text-amber-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">RapidOCR Extraction</div>
+    </div>
+
+    <div onclick="document.getElementById('samples-container')?.scrollIntoView({behavior: 'smooth', block: 'start'}); if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-left icon-floating-c badge-purple" style="left: 20px; top: 360px;" title="XAI Risk Matrix">
+        <i data-lucide="sparkles" class="w-5 h-5 text-purple-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">XAI Test Matrix</div>
+    </div>
+
+    <!-- Right Flank Floating Badges -->
+    <div onclick="document.getElementById('start-camera-btn')?.click(); if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-right icon-floating-b badge-emerald" style="right: 20px; top: 220px;" title="YuNet Facial Biometrics">
+        <i data-lucide="camera" class="w-5 h-5 text-emerald-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">Live Face Biometrics</div>
+    </div>
+
+    <div onclick="document.getElementById('dock-btn-lens')?.click(); if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-right icon-floating-a badge-rose" style="right: 20px; top: 290px;" title="ELA Forensic Lens">
+        <i data-lucide="search" class="w-5 h-5 text-rose-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">ELA 3X Magnifier</div>
+    </div>
+
+    <div onclick="window.location.href='/history'; if(window.playSound) window.playSound('click');" class="ambient-floating-badge badge-right icon-floating-c badge-cyan" style="right: 20px; top: 360px;" title="Intelligence Audit Logs">
+        <i data-lucide="database" class="w-5 h-5 text-sky-400 stroke-[2.2]"></i>
+        <div class="floating-tooltip">Intelligence Logs</div>
+    </div>
+
+    <!-- FLOATING UI 3: Forensic Magnifying Lens HUD Overlay -->
+    <div id="floating-lens" class="floating-lens-hud">
+        <div class="lens-label">FORENSIC LENS 3X [ELA/RGB]</div>
+    </div>
+
+    <!-- FLOATING UI 4: Command Palette Modal Overlay (Ctrl+K) -->
+    <div id="cmd-palette-modal" class="floating-cmd-palette">
+        <div class="floating-cmd-box p-5">
+            <div class="flex items-center space-x-3 pb-3 border-b border-cyan-500/20">
+                <i data-lucide="terminal" class="w-5 h-5 text-cyan-400"></i>
+                <input id="cmd-search-input" type="text" placeholder="Type a command or shortcut (e.g. 'Aadhaar', 'Scan', 'History')..." 
+                       class="w-full bg-transparent text-sm text-cyan-300 font-mono focus:outline-none placeholder-slate-500">
+                <kbd class="text-[10px] font-mono bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700">ESC</kbd>
+            </div>
+            <div class="mt-4 space-y-2 text-xs font-mono">
+                <div class="text-[10px] text-slate-500 uppercase tracking-widest px-2 font-bold">Quick Actions</div>
+                <div onclick="document.getElementById('verify-btn')?.click(); closeCmdPalette();" class="flex items-center justify-between p-2 rounded-lg hover:bg-cyan-500/10 text-slate-300 hover:text-cyan-400 cursor-pointer transition-colors">
+                    <span class="flex items-center space-x-2"><i data-lucide="play" class="w-3.5 h-3.5 text-cyan-400"></i><span>Execute Verification Pipeline</span></span>
+                    <kbd class="text-[9px] bg-slate-900 px-1.5 py-0.5 rounded text-slate-400 border border-slate-700">Ctrl+Enter</kbd>
+                </div>
+                <div onclick="triggerSample('clean_aadhaar'); closeCmdPalette();" class="flex items-center justify-between p-2 rounded-lg hover:bg-emerald-500/10 text-slate-300 hover:text-emerald-400 cursor-pointer transition-colors">
+                    <span class="flex items-center space-x-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Load Scenario 1: Clean Authentic Aadhaar</span></span>
+                    <span class="text-[9px] text-emerald-400">Low Risk</span>
+                </div>
+                <div onclick="triggerSample('tampered_pan'); closeCmdPalette();" class="flex items-center justify-between p-2 rounded-lg hover:bg-amber-500/10 text-slate-300 hover:text-amber-400 cursor-pointer transition-colors">
+                    <span class="flex items-center space-x-2"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-400"></i><span>Load Scenario 2: Tampered Spliced PAN</span></span>
+                    <span class="text-[9px] text-amber-400">Fraud Flag</span>
+                </div>
+                <div onclick="triggerSample('face_mismatch'); closeCmdPalette();" class="flex items-center justify-between p-2 rounded-lg hover:bg-rose-500/10 text-slate-300 hover:text-rose-400 cursor-pointer transition-colors">
+                    <span class="flex items-center space-x-2"><i data-lucide="user-x" class="w-3.5 h-3.5 text-rose-400"></i><span>Load Scenario 3: Impersonation Face Mismatch</span></span>
+                    <span class="text-[9px] text-rose-400">Biometric Mismatch</span>
+                </div>
+                <div onclick="window.location.href='/history'; closeCmdPalette();" class="flex items-center justify-between p-2 rounded-lg hover:bg-purple-500/10 text-slate-300 hover:text-purple-400 cursor-pointer transition-colors">
+                    <span class="flex items-center space-x-2"><i data-lucide="database" class="w-3.5 h-3.5 text-purple-400"></i><span>Navigate to Intelligence Logs</span></span>
+                    <kbd class="text-[9px] bg-slate-900 px-1.5 py-0.5 rounded text-slate-400 border border-slate-700">/history</kbd>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/floating-ui.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

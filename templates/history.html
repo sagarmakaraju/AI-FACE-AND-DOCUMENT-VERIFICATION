@@ -1,0 +1,100 @@
+﻿{% extends "base.html" %}
+
+{% block title %}VERIFAI // Intelligence Screening Logs | SIH26188{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="font-hud text-xl font-black text-white tracking-widest uppercase flex items-center space-x-3">
+                <i data-lucide="database" class="w-6 h-6 text-cyan-400"></i>
+                <span>IMMUTABLE INTELLIGENCE SCREENING LOGS</span>
+            </h1>
+            <p class="text-xs text-slate-400 font-tech uppercase tracking-wider mt-1">Encrypted SQLite forensic audit records of identity verifications and biometrics</p>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <button onclick="fetchHistory()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 font-tech font-bold uppercase tracking-wider text-xs flex items-center space-x-2 border border-cyan-500/40 transition-all hover:scale-105">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>SYNC DATABASE</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="hud-panel hud-bracket rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 border-cyan-500/30">
+        <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="history-search" placeholder="SEARCH AUDIT ID, NAME, DOC NO..." 
+                   oninput="handleHistorySearch(this.value)"
+                   class="w-full pl-10 pr-4 py-2 bg-black/60 border border-cyan-500/30 rounded-xl text-xs font-mono-code text-cyan-300 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+        </div>
+
+        <!-- Risk Filter Tabs -->
+        <div class="flex items-center space-x-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 font-tech uppercase font-bold text-xs tracking-wider">
+            <button onclick="setRiskFilter('ALL')" id="filter-all" class="risk-tab px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/40">ALL RECORDS</button>
+            <button onclick="setRiskFilter('LOW')" id="filter-low" class="risk-tab px-3.5 py-1.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-transparent">CLEARED (LOW)</button>
+            <button onclick="setRiskFilter('MEDIUM')" id="filter-medium" class="risk-tab px-3.5 py-1.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-transparent">REVIEW (MED)</button>
+            <button onclick="setRiskFilter('HIGH')" id="filter-high" class="risk-tab px-3.5 py-1.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-transparent">FRAUD (HIGH)</button>
+        </div>
+    </div>
+
+    <!-- Screenings Table -->
+    <div class="hud-panel hud-bracket rounded-2xl overflow-hidden border-cyan-500/30 shadow-2xl">
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse font-mono-code">
+                <thead class="bg-black/80 text-cyan-400 font-tech uppercase font-bold text-xs tracking-wider border-b border-cyan-500/20">
+                    <tr>
+                        <th class="py-3.5 px-4">AUDIT ID & TIMESTAMP</th>
+                        <th class="py-3.5 px-4">DOCUMENT CLASSIFIER</th>
+                        <th class="py-3.5 px-4">EXTRACTED NAME</th>
+                        <th class="py-3.5 px-4">DOC NUMBER</th>
+                        <th class="py-3.5 px-4 text-center">BIOMETRICS</th>
+                        <th class="py-3.5 px-4 text-center">FORENSICS</th>
+                        <th class="py-3.5 px-4 text-center">RISK LEVEL</th>
+                        <th class="py-3.5 px-4 text-right font-tech uppercase">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body" class="divide-y divide-slate-800/60">
+                    <tr>
+                        <td colspan="8" class="py-12 text-center text-slate-500">Connecting to intelligence audit database...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- History Holographic Detail Modal -->
+<div id="history-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="hud-panel hud-bracket rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 border-cyan-500/50 shadow-2xl shadow-cyan-950/60">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div>
+                <h3 id="modal-screening-id" class="font-hud text-base font-bold text-cyan-400">SCR-2026-XXXX</h3>
+                <p id="modal-timestamp" class="text-xs text-slate-400 font-mono-code">TIMESTAMP</p>
+            </div>
+            <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="modal-body-content" class="space-y-6">
+        </div>
+
+        <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-800 font-tech font-bold uppercase tracking-wider text-xs">
+            <button onclick="closeHistoryModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">CLOSE AUDIT</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof fetchHistory === 'function') {
+            fetchHistory();
+        }
+    });
+</script>
+{% endblock %}
